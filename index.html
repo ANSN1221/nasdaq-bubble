@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="缓坡是一款面向个人理财学习的指数决策陪练工具，帮助用户理清约束、理解指数、推演情景并复盘判断。">
+  <meta name="theme-color" content="#19352D">
+  <title>缓坡 · 理财决策陪练</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2317382f'/%3E%3Cpath d='M13 43c9-18 20-25 39-27M19 50c8-13 17-19 33-21' fill='none' stroke='%23f5f0e5' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='17' r='3.5' fill='%23b65f3f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3v-3H4z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4 4 8.5l8 4.5 8-4.5z"/><path d="m4 12.5 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8h5.5"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v13H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19M9 8h6M9 11h4"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14.5 5.5 4 4M5 19l3.5-.5L19 8a2.8 2.8 0 0 0-4-4L4.5 14.5z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M7 10l5-5 5 5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.5l3.5 2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5c0 4.4 2.9 7.7 7 9.5 4.1-1.8 7-5.1 7-9.5v-5z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4.5h6V7M7 7l1 12.5h8L17 7M10 11v5M14 11v5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19.5h14"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 8a8 8 0 1 0 1 6M19 3v5h-5"/></symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 7h10M5 7l-2 5h4zM19 7l-2 5h4zM8 20h8"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="sidebar-contour" aria-hidden="true"></div>
+      <a class="brand" href="#coach" data-view-link="coach" aria-label="缓坡首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><path d="M6 25c5-9 11-13 24-14M9 29c5-7 10-10 20-11"/><circle cx="10" cy="9" r="2"/></svg>
+        </span>
+        <span class="brand-type">
+          <strong>缓坡</strong>
+          <small>理财决策陪练</small>
+        </span>
+      </a>
+
+      <nav class="side-nav">
+        <button class="nav-item is-active" type="button" data-view="coach">
+          <svg class="icon"><use href="#i-chat"></use></svg>
+          <span>陪练</span>
+          <span class="nav-index">01</span>
+        </button>
+        <button class="nav-item" type="button" data-view="indices">
+          <svg class="icon"><use href="#i-layers"></use></svg>
+          <span>指数解剖</span>
+          <span class="nav-index">02</span>
+        </button>
+        <button class="nav-item" type="button" data-view="scenario">
+          <svg class="icon"><use href="#i-route"></use></svg>
+          <span>情景推演</span>
+          <span class="nav-index">03</span>
+        </button>
+        <button class="nav-item" type="button" data-view="journal">
+          <svg class="icon"><use href="#i-book"></use></svg>
+          <span>判断本</span>
+          <span class="nav-index">04</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="local-note">
+        <div class="local-note-head">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>本地空间</span>
+        </div>
+        <p>画像与判断只保存在这台设备，不上传。</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>教学与决策辅助工具</p>
+        <p>不构成投资建议</p>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-kicker">缓坡实验室</span>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <span id="pageTitle">决策陪练</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="privacy-pill">
+            <svg class="icon icon-sm"><use href="#i-shield"></use></svg>
+            仅本机保存
+          </span>
+          <button class="text-button" type="button" data-open-profile>
+            <svg class="icon icon-sm"><use href="#i-edit"></use></svg>
+            编辑画像
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent">
+        <section class="view is-active" id="view-coach" data-view-panel="coach" aria-labelledby="coachHeading">
+          <div class="coach-grid">
+            <div class="coach-stage">
+              <header class="hero reveal">
+                <div class="eyebrow"><span id="todayLabel">12月2日 星期三</span><span class="eyebrow-rule"></span><span>决策陪练模式</span></div>
+                <h1 id="coachHeading">不替你决定，<br><em>陪你把决定想清楚。</em></h1>
+                <p class="hero-copy">先问约束，再算数字，最后一起推演。这里没有“该买什么”，只有更清楚的问题和更诚实的风险。</p>
+              </header>
+
+              <section class="chat-shell reveal delay-1" aria-label="与陪练对话">
+                <header class="chat-head">
+                  <div class="agent-identity">
+                    <span class="agent-avatar" aria-hidden="true">坡</span>
+                    <div>
+                      <strong>缓坡陪练</strong>
+                      <span><i class="status-dot"></i> 已读取你的决策参数</span>
+                    </div>
+                  </div>
+                  <button class="icon-button" id="clearChatBtn" type="button" aria-label="重新开始对话" title="重新开始对话">
+                    <svg class="icon"><use href="#i-refresh"></use></svg>
+                  </button>
+                </header>
+
+                <div class="chat-scroll" id="chatMessages" aria-live="polite" aria-label="对话记录"></div>
+
+                <div class="composer-wrap">
+                  <div class="quick-prompts" id="quickPrompts" aria-label="快捷提问">
+                    <button type="button" class="quick-chip" data-prompt="帮我做一次理财体检">做一次体检</button>
+                    <button type="button" class="quick-chip" data-prompt="比较纳斯达克100和日经225">比较两个指数</button>
+                    <button type="button" class="quick-chip" data-prompt="如果指数下跌20%，我的钱会怎样">推演下跌</button>
+                    <button type="button" class="quick-chip" data-prompt="我想写下一个判断">写判断</button>
+                  </div>
+                  <form class="composer" id="chatForm">
+                    <label class="sr-only" for="chatInput">向缓坡提问</label>
+                    <textarea id="chatInput" rows="1" placeholder="从你的一个真实问题开始……" autocomplete="off"></textarea>
+                    <button class="send-button" type="submit" aria-label="发送消息">
+                      <svg class="icon"><use href="#i-up"></use></svg>
+                    </button>
+                  </form>
+                  <p class="composer-note">陪练不推荐具体标的，不预测涨跌，也不承诺收益。</p>
+                </div>
+              </section>
+            </div>
+
+            <aside class="coach-rail" aria-label="你的决策概览">
+              <section class="panel profile-panel reveal delay-2">
+                <header class="panel-head">
+                  <span class="panel-kicker">你的决策底盘</span>
+                  <button class="mini-link" type="button" data-open-profile>调整</button>
+                </header>
+                <div class="clarity-block">
+                  <div class="clarity-ring">
+                    <svg viewBox="0 0 112 112" role="img" aria-label="决策清晰度">
+                      <circle class="ring-track" cx="56" cy="56" r="45"></circle>
+                      <circle class="ring-value" id="clarityRing" cx="56" cy="56" r="45" stroke-dasharray="0 283"></circle>
+                    </svg>
+                    <div class="ring-label"><strong id="clarityValue">0%</strong><span>清晰度</span></div>
+                  </div>
+                  <div class="clarity-copy">
+                    <strong id="clarityTitle">先建立你的参数</strong>
+                    <p id="clarityDesc">不评估你“适不适合投资”，只看决策条件是否说清楚。</p>
+                  </div>
+                </div>
+                <dl class="profile-facts">
+                  <div><dt>计划金额</dt><dd id="factAmount">未设置</dd></div>
+                  <div><dt>资金期限</dt><dd id="factHorizon">未设置</dd></div>
+                  <div><dt>回撤上限</dt><dd id="factDrawdown">未设置</dd></div>
+                  <div><dt>安全垫</dt><dd id="factBuffer">未设置</dd></div>
+                </dl>
+                <div class="profile-footer">
+                  <span class="profile-name" id="profileName">朋友</span>
+                  <span class="profile-date" id="profileUpdated">参数尚未建立</span>
+                </div>
+              </section>
+
+              <section class="panel observation-panel reveal delay-3">
+                <header class="panel-head">
+                  <span class="panel-kicker">值得先看的观察点</span>
+                  <svg class="icon icon-sm muted-icon"><use href="#i-target"></use></svg>
+                </header>
+                <div id="observationList" class="observation-list"></div>
+              </section>
+
+              <blockquote class="margin-quote reveal delay-4">
+                <span class="quote-mark" aria-hidden="true">“</span>
+                <p>先写下“最坏会怎样”，再决定要不要开始。</p>
+                <footer>缓坡原则 · 先看风险，再看可能性</footer>
+              </blockquote>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-indices" data-view-panel="indices" aria-labelledby="indicesHeading" hidden>
+          <header class="section-intro reveal">
+            <div class="eyebrow"><span>指数解剖</span><span class="eyebrow-rule"></span><span>第一课</span></div>
+            <h1 id="indicesHeading">两个指数，<br><em>不是同一种生物。</em></h1>
+            <p>一个用市值决定影响力，一个用股价决定影响力。理解规则，比记住点位更重要。</p>
+          </header>
+
+          <div class="index-hero-grid">
+            <article class="index-card index-card-us reveal delay-1">
+              <header>
+                <span class="index-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div>
+                  <span class="index-label">美国 · 纳斯达克</span>
+                  <h2>纳斯达克100</h2>
+                </div>
+                <span class="index-number">100</span>
+              </header>
+              <p class="index-thesis">大市值公司拥有更大话语权。指数越集中，少数龙头对波动的影响越明显。</p>
+              <dl class="index-specs">
+                <div><dt>加权方式</dt><dd>调整后市值加权</dd></div>
+                <div><dt>成分范围</dt><dd>纳斯达克市场非金融公司</dd></div>
+                <div><dt>计价币种</dt><dd>美元</dd></div>
+                <div><dt>主要气质</dt><dd>科技与成长权重较高</dd></div>
+              </dl>
+              <div class="index-reading">
+                <span>读指数时先问</span>
+                <p>前几大权重公司合起来，是否已经决定了指数的大部分方向？</p>
+              </div>
+            </article>
+
+            <article class="index-card index-card-jp reveal delay-2">
+              <header>
+                <span class="index-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div>
+                  <span class="index-label">日本 · 东京证券交易所</span>
+                  <h2>日经225</h2>
+                </div>
+                <span class="index-number">225</span>
+              </header>
+              <p class="index-thesis">股价越高的成分股，拥有更大话语权。股价高低不等于公司市值大小。</p>
+              <dl class="index-specs">
+                <div><dt>加权方式</dt><dd>价格加权</dd></div>
+                <div><dt>成分范围</dt><dd>东京证券交易所主要市场</dd></div>
+                <div><dt>计价币种</dt><dd>日元</dd></div>
+                <div><dt>主要气质</dt><dd>制造、消费与科技并存</dd></div>
+              </dl>
+              <div class="index-reading">
+                <span>读指数时先问</span>
+                <p>这次上涨是多数公司变了，还是少数高价股把平均数抬高了？</p>
+              </div>
+            </article>
+          </div>
+
+          <section class="editorial-section reveal delay-3">
+            <header class="section-head">
+              <div>
+                <span class="panel-kicker">放在一起看</span>
+                <h2>同一件事，两种读法</h2>
+              </div>
+              <button class="source-button" type="button" data-toggle-sources>
+                <svg class="icon icon-sm"><use href="#i-info"></use></svg>
+                资料口径
+              </button>
+            </header>
+
+            <div class="comparison-table-wrap">
+              <table class="comparison-table">
+                <thead>
+                  <tr><th scope="col">观察维度</th><th scope="col">纳斯达克100</th><th scope="col">日经225</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">加权规则</th><td>市值越大，权重通常越高，并设调整规则控制过度集中。</td><td>股价越高，单位价格变动对指数影响越大。</td></tr>
+                  <tr><th scope="row">波动从哪里来</th><td>更依赖大型科技公司的盈利与估值变化。</td><td>更容易受高价股、出口企业与日元变化共同影响。</td></tr>
+                  <tr><th scope="row">人民币视角</th><td>指数涨跌之外，还要考虑美元兑人民币。</td><td>指数涨跌之外，还要考虑日元兑人民币。</td></tr>
+                  <tr><th scope="row">交易时区</th><td>纽约时间 09:30–16:00，对应北京时间随夏令时切换。</td><td>东京时间 09:00–11:30、12:30–15:30。</td></tr>
+                  <tr><th scope="row">最易误读</th><td>指数集中，不等于每家公司都在同向变化。</td><td>指数点位高，不等于成分公司都“贵”。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="source-drawer" id="sourceDrawer" hidden>
+              <p>规则摘要于 2026 年 12 月 2 日依据两家指数机构的公开资料整理，只用于学习。纳斯达克100按官方说明进行季度审查与再平衡，日经225在每年 4 月与 10 月定期审查。成分、权重与规则仍会变化，实际产品还存在费用、跟踪误差、汇率与交易时间差异，具体以官方最新文件及产品文件为准。</p>
+              <div class="source-links">
+                <a href="https://www.nasdaq.com/products/global-indexes/nasdaq-100" target="_blank" rel="noopener noreferrer">纳斯达克100官方资料 <svg class="icon icon-sm"><use href="#i-arrow"></use></svg></a>
+                <a href="https://indexes.nikkei.co.jp/en/nkave/index/profile?idx=nk225" target="_blank" rel="noopener noreferrer">日经225官方资料 <svg class="icon icon-sm"><use href="#i-arrow"></use></svg></a>
+              </div>
+              <p class="source-note">本页不展示实时指数点位，也不对未来涨跌作判断。</p>
+            </div>
+          </section>
+
+          <div class="learning-grid reveal delay-4">
+            <section class="editorial-section misconception-section">
+              <header class="section-head">
+                <div>
+                  <span class="panel-kicker">拆掉三个误解</span>
+                  <h2>先别急着看走势</h2>
+                </div>
+              </header>
+              <div class="misconception-list">
+                <details class="reading-row" open>
+                  <summary><span>01</span>指数涨了，成分股都在涨吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
+                  <p>不一定。加权指数反映的是“按规则组合后的结果”，少数大权重或高价股可能主导变化。</p>
+                </details>
+                <details class="reading-row">
+                  <summary><span>02</span>日经225点数高，说明它更贵吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
+                  <p>不能这样看。价格加权指数的点位受股票价格和除数调整影响，不同指数的点位不能直接比较“贵不贵”。</p>
+                </details>
+                <details class="reading-row">
+                  <summary><span>03</span>人民币投资者只承担指数涨跌吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
+                  <p>还要承担汇率变化。以人民币衡量海外资产时，汇率可能放大或抵消指数本身的变化。</p>
+                </details>
+              </div>
+            </section>
+
+            <section class="quiz-card">
+              <header>
+                <span class="panel-kicker">一分钟自测</span>
+                <h2>你真的读懂规则了吗？</h2>
+              </header>
+              <div id="quizContent"></div>
+            </section>
+          </div>
+
+          <footer class="section-footnote">
+            <svg class="icon icon-sm"><use href="#i-info"></use></svg>
+            <p>学习提示：指数是规则，不是承诺。常见指数点位通常是价格指数，未必包含股息；实际产品还会叠加费用、跟踪误差与交易价格差异。历史表现、指数点位与成分权重都不构成未来收益保证。</p>
+          </footer>
+        </section>
+
+        <section class="view" id="view-scenario" data-view-panel="scenario" aria-labelledby="scenarioHeading" hidden>
+          <header class="section-intro scenario-intro reveal">
+            <div class="eyebrow"><span>情景推演</span><span class="eyebrow-rule"></span><span>不是预测</span></div>
+            <h1 id="scenarioHeading">先看会失去什么，<br><em>再谈可能得到什么。</em></h1>
+            <p>拖动两个变量，看看一笔钱在压力情景下的账面变化。这里展示的是假设，不是未来。</p>
+          </header>
+
+          <div class="scenario-layout">
+            <section class="scenario-controls reveal delay-1" aria-label="情景参数">
+              <div class="control-head">
+                <div>
+                  <span class="panel-kicker">设置你的压力情景</span>
+                  <h2>一笔钱，两个变量</h2>
+                </div>
+                <span class="local-tag">本地计算</span>
+              </div>
+
+              <div class="money-input-group">
+                <label for="scenarioAmount">投入金额</label>
+                <div class="money-input">
+                  <span>¥</span>
+                  <input id="scenarioAmount" type="number" min="0" step="100" inputmode="decimal" aria-describedby="amountHint">
+                </div>
+                <p id="amountHint">仅用于推演，不代表建议投入金额。</p>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="marketSlider">指数下跌幅度</label>
+                  <output id="marketOutput">−20%</output>
+                </div>
+                <input id="marketSlider" type="range" min="-50" max="0" value="-20" step="1">
+                <div class="range-ends"><span>0%</span><span>−50%</span></div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <label for="fxSlider">计价货币对人民币变化</label>
+                  <output id="fxOutput">−5%</output>
+                </div>
+                <input id="fxSlider" type="range" min="-15" max="15" value="-5" step="1">
+                <div class="range-ends"><span>−15%</span><span>+15%</span></div>
+              </div>
+
+              <div class="preset-group" aria-label="快速情景">
+                <span class="preset-label">快速情景</span>
+                <div class="preset-buttons">
+                  <button type="button" data-preset="-10" data-fx="0">温和回撤</button>
+                  <button type="button" class="is-active" data-preset="-20" data-fx="-5">典型压力</button>
+                  <button type="button" data-preset="-35" data-fx="-10">极端压力</button>
+                  <button type="button" data-preset="-50" data-fx="-15">深度冲击</button>
+                </div>
+              </div>
+
+              <p class="calculation-note">
+                简化公式：期末金额 ≈ 投入金额 ×（1 + 指数变化）×（1 + 汇率变化）。未计费用、税费与跟踪误差。
+              </p>
+            </section>
+
+            <section class="scenario-result reveal delay-2" aria-label="推演结果">
+              <div class="result-head">
+                <span class="panel-kicker">情景结果</span>
+                <span class="result-stamp">假设情景</span>
+              </div>
+              <div class="result-primary">
+                <span>期末账面金额</span>
+                <strong id="scenarioEnd">¥7,600</strong>
+                <p>若投入 <b id="scenarioStart">¥10,000</b>，账面变化 <b id="scenarioDelta" class="negative">−¥2,400</b></p>
+              </div>
+
+              <div class="impact-chart" aria-label="金额变化示意">
+                <div class="impact-row">
+                  <span>起始金额</span>
+                  <div class="impact-track"><i id="barStart" class="bar-start"></i></div>
+                  <b id="barStartLabel">¥10,000</b>
+                </div>
+                <div class="impact-row">
+                  <span>指数变化后</span>
+                  <div class="impact-track"><i id="barMarket" class="bar-market"></i></div>
+                  <b id="barMarketLabel">¥8,000</b>
+                </div>
+                <div class="impact-row">
+                  <span>汇率变化后</span>
+                  <div class="impact-track"><i id="barFinal" class="bar-final"></i></div>
+                  <b id="barFinalLabel">¥7,600</b>
+                </div>
+              </div>
+
+              <div class="result-breakdown">
+                <div><span>指数造成的变化</span><strong id="indexImpact">−¥2,000</strong></div>
+                <div><span>汇率造成的变化</span><strong id="fxImpact">−¥400</strong></div>
+                <div><span>相对起始金额</span><strong id="totalImpact">−24.0%</strong></div>
+              </div>
+
+              <div class="risk-reminder">
+                <svg class="icon"><use href="#i-shield"></use></svg>
+                <p>这个结果没有发生概率，也不是预测。它只回答：如果同时发生，数字会变成什么样。</p>
+              </div>
+            </section>
+          </div>
+
+          <section class="after-scenario reveal delay-3">
+            <div class="after-head">
+              <div>
+                <span class="panel-kicker">推演之后</span>
+                <h2>别急着做决定，先回答三个问题</h2>
+              </div>
+              <button class="primary-button" type="button" data-journal-scenario>
+                记入判断本
+                <svg class="icon"><use href="#i-arrow"></use></svg>
+              </button>
+            </div>
+            <div class="question-cards">
+              <article><span>01</span><h3>这笔钱，什么时候必须用？</h3><p>如果到期时间早于波动恢复所需时间，账面波动就不只是数字变化。</p></article>
+              <article><span>02</span><h3>如果真的跌到这里，我会怎么做？</h3><p>提前写下动作，比在下跌时临时决定更接近真实可控。</p></article>
+              <article><span>03</span><h3>当初的判断，什么情况下算错？</h3><p>先定义失效条件，才有机会区分“暂时不利”和“逻辑已变”。</p></article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-journal" data-view-panel="journal" aria-labelledby="journalHeading" hidden>
+          <header class="section-intro journal-intro reveal">
+            <div class="eyebrow"><span>判断本</span><span class="eyebrow-rule"></span><span>决策留痕</span></div>
+            <div class="journal-title-row">
+              <div>
+                <h1 id="journalHeading">把判断写下来，<br><em>才有机会发现错在哪。</em></h1>
+                <p>记录当时的证据、把握程度和失效条件。复盘对象是判断过程，不是运气。</p>
+              </div>
+              <button class="primary-button" type="button" data-new-judgment>
+                <svg class="icon"><use href="#i-plus"></use></svg>
+                新判断
+              </button>
+            </div>
+          </header>
+
+          <section class="journal-stats reveal delay-1" aria-label="判断统计">
+            <div><span>全部判断</span><strong id="statTotal">0</strong><small>条记录</small></div>
+            <div><span>等待复盘</span><strong id="statPending">0</strong><small>保持诚实</small></div>
+            <div><span>已经复盘</span><strong id="statReviewed">0</strong><small>形成经验</small></div>
+            <div class="stat-note"><svg class="icon"><use href="#i-book"></use></svg><p>这里不统计收益率，只统计你是否兑现了自己的判断过程。</p></div>
+          </section>
+
+          <div class="journal-toolbar reveal delay-2">
+            <div class="filter-tabs" role="tablist" aria-label="筛选判断">
+              <button type="button" class="is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+              <button type="button" data-filter="pending" role="tab" aria-selected="false">待复盘</button>
+              <button type="button" data-filter="reviewed" role="tab" aria-selected="false">已复盘</button>
+            </div>
+            <button class="text-button subtle" type="button" id="exportJournal">
+              <svg class="icon icon-sm"><use href="#i-download"></use></svg>
+              导出记录
+            </button>
+          </div>
+
+          <div id="journalList" class="journal-list reveal delay-3"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="移动端主导航">
+    <button class="mobile-nav-item is-active" type="button" data-view="coach"><svg class="icon"><use href="#i-chat"></use></svg><span>陪练</span></button>
+    <button class="mobile-nav-item" type="button" data-view="indices"><svg class="icon"><use href="#i-layers"></use></svg><span>解剖</span></button>
+    <button class="mobile-nav-item" type="button" data-view="scenario"><svg class="icon"><use href="#i-route"></use></svg><span>推演</span></button>
+    <button class="mobile-nav-item" type="button" data-view="journal"><svg class="icon"><use href="#i-book"></use></svg><span>判断</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <section class="modal profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <header class="modal-head">
+        <div>
+          <span class="panel-kicker">建立决策底盘</span>
+          <h2 id="profileModalTitle">先把条件说清楚</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-profile aria-label="关闭">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <p class="modal-intro">这不是风险测评，也不判断你适合什么产品。它只记录你做决定时需要看见的约束。</p>
+
+      <div class="wizard-progress" aria-label="填写进度">
+        <span class="is-active" data-step-dot="1">1</span><i></i>
+        <span data-step-dot="2">2</span><i></i>
+        <span data-step-dot="3">3</span>
+      </div>
+
+      <form id="profileForm">
+        <div class="wizard-step is-active" data-step="1">
+          <label class="field">
+            <span>怎么称呼你</span>
+            <input id="profileNameInput" name="name" type="text" maxlength="20" placeholder="例如：安同学">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>可投资资产总额</span>
+              <div class="unit-input"><b>¥</b><input name="investable" type="number" min="0" step="100" placeholder="30000" required></div>
+            </label>
+            <label class="field">
+              <span>计划用于指数学习的金额</span>
+              <div class="unit-input"><b>¥</b><input name="amount" type="number" min="0" step="100" placeholder="3000" required></div>
+            </label>
+          </div>
+          <p class="field-help">金额只用于计算占比与情景结果，不代表建议你投入这些钱。</p>
+        </div>
+
+        <div class="wizard-step" data-step="2" hidden>
+          <label class="field">
+            <span>应急金可以覆盖几个月开支</span>
+            <div class="segmented" role="radiogroup" aria-label="应急金覆盖月数">
+              <label><input type="radio" name="emergency" value="1" required><span>不足 3 个月</span></label>
+              <label><input type="radio" name="emergency" value="4"><span>3–6 个月</span></label>
+              <label><input type="radio" name="emergency" value="8"><span>6 个月以上</span></label>
+            </div>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>这笔钱多久不用</span>
+              <select name="horizon" required>
+                <option value="">请选择</option>
+                <option value="1年以内">1 年以内</option>
+                <option value="1–3年">1–3 年</option>
+                <option value="3–5年">3–5 年</option>
+                <option value="5年以上">5 年以上</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>能接受的最大账面回撤</span>
+              <select name="drawdown" required>
+                <option value="">请选择</option>
+                <option value="5">约 5%</option>
+                <option value="10">约 10%</option>
+                <option value="20">约 20%</option>
+                <option value="30">约 30%</option>
+                <option value="40">约 40% 或更多</option>
+              </select>
+            </label>
+          </div>
+          <p class="field-help">“能接受”不是逞强。请想想：账面下跌到这个程度时，你真实会怎么做。</p>
+        </div>
+
+        <div class="wizard-step" data-step="3" hidden>
+          <label class="field">
+            <span>现有资产里，科技类占比大约多少</span>
+            <div class="range-field">
+              <input name="techShare" type="range" min="0" max="100" step="5" value="0">
+              <output id="techShareOutput">0%</output>
+            </div>
+          </label>
+          <label class="check-field">
+            <input type="checkbox" name="hasFX">
+            <span><b>已有外币资产或海外收入</b><small>用于提示汇率暴露，不做配置建议。</small></span>
+          </label>
+          <label class="field">
+            <span>现在最想弄明白什么</span>
+            <select name="goal">
+              <option value="看懂指数">看懂指数到底在涨什么</option>
+              <option value="理解风险">理解自己能不能承受波动</option>
+              <option value="练习决策">练习做判断和复盘</option>
+              <option value="比较市场">比较不同市场的差异</option>
+            </select>
+          </label>
+          <div class="profile-consent">
+            <svg class="icon"><use href="#i-shield"></use></svg>
+            <p>这些信息只保存在当前浏览器，不发送到服务器。</p>
+          </div>
+        </div>
+
+        <footer class="wizard-footer">
+          <button class="text-button subtle" type="button" id="prevProfileStep" hidden>上一步</button>
+          <span class="wizard-spacer"></span>
+          <button class="text-button subtle" type="button" data-skip-profile>稍后设置</button>
+          <button class="primary-button" type="button" id="nextProfileStep">下一步 <svg class="icon"><use href="#i-arrow"></use></svg></button>
+          <button class="primary-button" type="submit" id="saveProfileBtn" hidden>保存参数 <svg class="icon"><use href="#i-check"></use></svg></button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="judgmentModal" hidden>
+    <section class="modal judgment-modal" role="dialog" aria-modal="true" aria-labelledby="judgmentModalTitle">
+      <header class="modal-head">
+        <div>
+          <span class="panel-kicker">写下一个可检验的判断</span>
+          <h2 id="judgmentModalTitle">不是预测，是你的当前判断</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-judgment aria-label="关闭">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <form id="judgmentForm">
+        <input type="hidden" name="id">
+        <label class="field">
+          <span>我现在认为</span>
+          <textarea name="statement" rows="3" maxlength="240" placeholder="例如：我能接受这笔钱在一年内出现 20% 的账面回撤，而不改变原计划。" required></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>支持这个判断的证据</span>
+            <textarea name="evidence" rows="3" maxlength="300" placeholder="写下事实、来源，以及你排除过的反向证据。"></textarea>
+          </label>
+          <label class="field">
+            <span>什么情况下说明我错了</span>
+            <textarea name="invalidation" rows="3" maxlength="300" placeholder="例如：这笔钱在期限内需要动用，或我的实际行为与判断不一致。" required></textarea>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>把握程度 <output id="confidenceOutput">60%</output></span>
+            <input name="confidence" type="range" min="10" max="100" step="5" value="60">
+            <small>高把握不等于高正确率，只用于事后检查是否过度自信。</small>
+          </label>
+          <label class="field">
+            <span>计划何时回看</span>
+            <select name="reviewIn" required>
+              <option value="7">7 天后</option>
+              <option value="30" selected>30 天后</option>
+              <option value="90">90 天后</option>
+            </select>
+          </label>
+        </div>
+        <footer class="modal-actions">
+          <button class="text-button subtle" type="button" data-close-judgment>取消</button>
+          <button class="primary-button" type="submit">保存判断 <svg class="icon"><use href="#i-check"></use></svg></button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="reviewModal" hidden>
+    <section class="modal review-modal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+      <header class="modal-head">
+        <div>
+          <span class="panel-kicker">判断复盘</span>
+          <h2 id="reviewModalTitle">结果如何，当初为什么那样想？</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-review aria-label="关闭">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </header>
+      <div class="review-memory" id="reviewMemory"></div>
+      <form id="reviewForm">
+        <input type="hidden" name="id">
+        <label class="field">
+          <span>事实结果</span>
+          <select name="outcome" required>
+            <option value="">请选择</option>
+            <option value="符合">基本符合</option>
+            <option value="部分符合">部分符合</option>
+            <option value="不符合">不符合</option>
+            <option value="信息不足">信息不足，无法判断</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>这次判断，哪里值得保留或修正</span>
+          <textarea name="lesson" rows="4" maxlength="400" placeholder="区分判断质量和结果好坏：这次是判断正确、运气帮忙，还是过程有漏洞？" required></textarea>
+        </label>
+        <footer class="modal-actions">
+          <button class="text-button subtle" type="button" data-close-review>取消</button>
+          <button class="primary-button" type="submit">完成复盘 <svg class="icon"><use href="#i-check"></use></svg></button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
